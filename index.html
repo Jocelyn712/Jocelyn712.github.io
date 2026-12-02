@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今天想練什麼？</title>
+<meta name="description" content="小朋友的學習網站總表：國語生字、數學練習與小工具，一頁點進去。">
+<meta name="theme-color" content="#f3f4f0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* layout: 單欄 860px，依科目分區，每個網站一張可點的大卡片 */
+:root{
+  --bg:#f2f4f0; --surface:#ffffff; --surface-2:#f7f9f6;
+  --ink:#1b2430; --ink-soft:#5e6c7a; --line:#dfe5df;
+  --cn:#d9533a; --math:#2b7fb0; --tool:#6f9330; --other:#8a5bb0;
+  --font-display:'Fredoka','Noto Sans TC',system-ui,sans-serif;
+  --font-body:'Noto Sans TC',system-ui,-apple-system,"PingFang TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131a21; --surface:#1b242d; --surface-2:#212d36;
+    --ink:#e8eef2; --ink-soft:#9aabb8; --line:#2d3a45;
+    --cn:#ff7a5c; --math:#5cb3e0; --tool:#a8cf52; --other:#c18ee0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131a21; --surface:#1b242d; --surface-2:#212d36;
+  --ink:#e8eef2; --ink-soft:#9aabb8; --line:#2d3a45;
+  --cn:#ff7a5c; --math:#5cb3e0; --tool:#a8cf52; --other:#c18ee0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); line-height:1.65;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+.wrap{
+  max-width:860px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:clamp(2rem,6vw,3.4rem) 3.5rem;
+}
+h1{
+  font-family:var(--font-display); font-weight:700; margin:0;
+  font-size:clamp(2.1rem,8vw,3.2rem); line-height:1.1; text-wrap:balance;
+}
+.sub{color:var(--ink-soft); margin:.7rem 0 0; font-size:clamp(.95rem,2.6vw,1.05rem)}
+
+section{margin-top:clamp(2rem,5vw,2.8rem)}
+.head{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.head .bar{width:6px; height:1.45rem; border-radius:99px; background:var(--hue)}
+.head h2{font-family:var(--font-display); font-weight:600; font-size:1.25rem; margin:0; color:var(--ink)}
+.head .n{font-size:.8rem; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+@media (max-width:620px){ .grid{grid-template-columns:1fr} }
+
+.site{
+  display:flex; gap:14px; align-items:flex-start;
+  background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  padding:15px 16px; text-decoration:none; color:inherit;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.site:hover{transform:translateY(-2px); border-color:var(--hue); box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.site:focus-visible{outline:3px solid var(--hue); outline-offset:3px}
+.mark{
+  flex:none; width:48px; height:48px; border-radius:14px;
+  display:grid; place-items:center;
+  background:color-mix(in srgb, var(--hue) 16%, var(--surface));
+  color:var(--hue); font-family:var(--font-display); font-weight:700; font-size:1.5rem;
+  line-height:1;
+}
+.site .body{min-width:0; display:flex; flex-direction:column; gap:3px}
+.site .name{font-family:var(--font-display); font-weight:600; font-size:1.08rem; line-height:1.3}
+.site .desc{font-size:.88rem; color:var(--ink-soft); line-height:1.5}
+.tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px}
+.tag{
+  font-size:.7rem; padding:2px 8px; border-radius:99px;
+  background:var(--surface-2); color:var(--ink-soft); border:1px solid var(--line);
+  white-space:nowrap;
+}
+
+footer{
+  margin-top:clamp(2.4rem,6vw,3.2rem); padding-top:18px;
+  border-top:1px solid var(--line); color:var(--ink-soft); font-size:.84rem;
+}
+footer a{color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){ .site{transition:none} .site:hover{transform:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>今天想練什麼？</h1>
+  <p class="sub">點一下就開始。進度都存在這台裝置裡，下次打開還在。</p>
+
+  <section style="--hue:var(--cn)">
+    <div class="head"><span class="bar"></span><h2>國語</h2><span class="n">3 個</span></div>
+    <div class="grid">
+      <a class="site" href="https://jocelyn712.github.io/shengzi-senlin-hanlin/">
+        <span class="mark">森</span>
+        <span class="body">
+          <span class="name">小熊的生字森林</span>
+          <span class="desc">跟著小熊練這學期的生字</span>
+          <span class="tags"><span class="tag">翰林版</span></span>
+        </span>
+      </a>
+      <a class="site" href="https://jocelyn712.github.io/xiaoxiong-shengzi/">
+        <span class="mark">熊</span>
+        <span class="body">
+          <span class="name">小熊的生字森林</span>
+          <span class="desc">生字森林的另一個版本</span>
+        </span>
+      </a>
+      <a class="site" href="https://jocelyn712.github.io/jedi-shengzi/">
+        <span class="mark">絕</span>
+        <span class="body">
+          <span class="name">絕地生字學院</span>
+          <span class="desc">太空主題的生字與語詞複習遊戲</span>
+          <span class="tags"><span class="tag">南一版</span><span class="tag">五年級</span></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section style="--hue:var(--math)">
+    <div class="head"><span class="bar"></span><h2>數學</h2><span class="n">3 個</span></div>
+    <div class="grid">
+      <a class="site" href="https://jocelyn712.github.io/chengfa-cun/">
+        <span class="mark">乘</span>
+        <span class="body">
+          <span class="name">乘法村</span>
+          <span class="desc">蓋村莊、修橋，把九九乘法練起來。有家長頁可以看紀錄</span>
+          <span class="tags"><span class="tag">二年級</span><span class="tag">適合 iPad</span></span>
+        </span>
+      </a>
+      <a class="site" href="https://jocelyn712.github.io/math/">
+        <span class="mark">倍</span>
+        <span class="body">
+          <span class="name">公因數公倍數闖關賽</span>
+          <span class="desc">一關一關挑戰，把因數倍數練熟</span>
+        </span>
+      </a>
+      <a class="site" href="https://jocelyn712.github.io/time-forest/">
+        <span class="mark">鐘</span>
+        <span class="body">
+          <span class="name">時間森林</span>
+          <span class="desc">學看時鐘，六關從整點練到幾點幾分。答對就種一棵樹</span>
+          <span class="tags"><span class="tag">看時鐘</span><span class="tag">分針</span></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section style="--hue:var(--tool)">
+    <div class="head"><span class="bar"></span><h2>小工具</h2><span class="n">3 個</span></div>
+    <div class="grid">
+      <a class="site" href="https://jocelyn712.github.io/pomodoro-timer/">
+        <span class="mark">番</span>
+        <span class="body">
+          <span class="name">番茄鐘</span>
+          <span class="desc">專心一段時間，再休息一下</span>
+        </span>
+      </a>
+      <a class="site" href="https://jocelyn712.github.io/calculator/">
+        <span class="mark">計</span>
+        <span class="body">
+          <span class="name">計算機</span>
+          <span class="desc">手機樣式的計算機，有百分比和正負號</span>
+        </span>
+      </a>
+      <a class="site" href="https://jocelyn712.github.io/simple-calculator/">
+        <span class="mark">簡</span>
+        <span class="body">
+          <span class="name">計算機 · 簡易版</span>
+          <span class="desc">按鍵更單純的另一個版本</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section style="--hue:var(--other)">
+    <div class="head"><span class="bar"></span><h2>其他</h2><span class="n">1 個</span></div>
+    <div class="grid">
+      <a class="site" href="https://jocelyn712.github.io/qingjing-farm-guide/">
+        <span class="mark">雲</span>
+        <span class="body">
+          <span class="name">清境農場</span>
+          <span class="desc">雲上的高山牧場，出發前先看看</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    全部放在 <a href="https://github.com/Jocelyn712?tab=repositories">github.com/Jocelyn712</a>。
+    要加新的網站，編輯這一頁的 <code>index.html</code>，複製一張卡片改掉名字和網址就好。
+  </footer>
+
+</div>
+</body>
+</html>
